@@ -16,13 +16,15 @@ preview when saved; publishing updates the hosted site separately.
 
 ## Run locally
 
-Use Bun 1.4.5 from the repository root.
+Use Bun 1.4.5 from the repository root. Run `bun install --frozen-lockfile` to install the locked dependencies.
 
 - `bun run dev` starts the local development preview.
-- `bun run build` installs the locked native package and writes the production site to `out/`.
+- `bun run build` writes the production site to `out/`.
 - `bun run start` serves the completed export on the loopback interface.
-- `bun run --cwd native typecheck` checks the native source.
-- `bun run --cwd native test:browser` tests the export in Chromium. Install the matching browser with `cd native && bunx playwright install chromium` if needed.
+- `bun run typecheck` checks the native source.
+- `bun run test:browser` tests the export in Chromium. Install the matching browser with `bunx playwright install chromium` if needed.
+- `bun run lint` checks the TypeScript source.
+- `bun run verify` type-checks, lints, builds, and tests the export.
 
 The native build reads the JSON content, the project order in `src/data/case-studies.ts`, and the CSS in `src/app/globals.css`. It copies the public files listed in `native/public-files.txt`. Add a path to this list when adding a public asset.
 

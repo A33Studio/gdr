@@ -9,8 +9,7 @@
 # testing
 /coverage
 
-# next.js
-/.next/
+# static portfolio export
 /out/
 
 # production
@@ -33,4 +32,3 @@ yarn-error.log*
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts

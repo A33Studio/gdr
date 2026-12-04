@@ -1,37 +1,28 @@
 {
-	"name": "gdr",
-	"version": "0.1.0",
-	"private": true,
-	"scripts": {
-		"dev": "cd native && bun install --frozen-lockfile && bun --watch dev.ts",
-		"build": "cd native && bun install --frozen-lockfile && bun run build",
-		"start": "bun run --cwd native preview",
-		"lint": "next lint"
-	},
-	"dependencies": {
-		"@phosphor-icons/react": "2.1.10",
-		"@radix-ui/react-avatar": "^1.1.10",
-		"@radix-ui/react-icons": "^1.3.2",
-		"@radix-ui/react-separator": "^1.1.7",
-		"@radix-ui/react-slot": "^1.2.3",
-		"@radix-ui/react-tooltip": "^1.2.8",
-		"@vercel/analytics": "^2.0.1",
-		"class-variance-authority": "^0.7.1",
-		"framer-motion": "^12.23.12",
-		"lucide-react": "^0.539.0",
-		"next": "^16.3.1",
-		"next-themes": "^0.4.6",
-		"react": "19.0.0",
-		"react-dom": "19.0.0",
-		"react-markdown": "^10.1.0",
-		"tailwind-merge": "^3.3.1"
-	},
-	"devDependencies": {
-		"typescript": "5.6.3",
-		"@types/node": "20",
-		"@types/react": "19",
-		"@types/react-dom": "19",
-		"postcss": "8",
-		"tailwindcss": "3.4.13"
-	}
+  "name": "gdr",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "bun --watch native/dev.ts",
+    "build": "bun native/build.ts",
+    "start": "bun native/preview.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "bun --bun oxlint --deny-warnings native src/data",
+    "test:browser": "bun native/check-browser.ts",
+    "verify": "bun run typecheck && bun run lint && bun run build && bun run test:browser"
+  },
+  "dependencies": {
+    "@vercel/analytics": "2.0.1",
+    "effect": "^4.2.0"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.5",
+    "playwright": "1.65.2",
+    "postcss": "8.5.34",
+    "tailwindcss": "3.4.13",
+    "typescript": "6.0.3",
+    "oxlint": "1.96.0"
+  }
 }
