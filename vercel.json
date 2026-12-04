@@ -1,0 +1,80 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "installCommand": "cd native && bunx bun@1.4.5 install --frozen-lockfile",
+  "buildCommand": "cd native && bunx bun@1.4.5 build.ts",
+  "outputDirectory": "out",
+  "images": {
+    "sizes": [
+      32,
+      48,
+      64,
+      96,
+      128,
+      256,
+      384,
+      640,
+      750,
+      828,
+      1080,
+      1200,
+      1920,
+      2048,
+      3840
+    ],
+    "qualities": [
+      75
+    ],
+    "formats": [
+      "image/webp"
+    ],
+    "remotePatterns": [],
+    "minimumCacheTTL": 14400,
+    "contentDispositionType": "attachment",
+    "contentSecurityPolicy": "script-src 'none'; frame-src 'none'; sandbox;"
+  },
+  "routes": [
+    {
+      "src": "^/_next/image$",
+      "dest": "/_vercel/image"
+    },
+    {
+      "src": "^/((?!_vercel/|\\.well-known/)(?:[^/]+/)*[^/.]+)$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/$1/"
+      }
+    },
+    {
+      "src": "^/((?:[^/]+/)*[^/]+\\.\\w+)/$",
+      "methods": [
+        "GET",
+        "HEAD"
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/$1"
+      }
+    },
+    {
+      "src": "^/404\\.html$",
+      "dest": "/404.html",
+      "status": 404
+    },
+    {
+      "handle": "filesystem"
+    },
+    {
+      "handle": "error"
+    },
+    {
+      "src": "/.*",
+      "dest": "/404.html",
+      "status": 404
+    }
+  ]
+}

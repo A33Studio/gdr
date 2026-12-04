@@ -1,6 +1,6 @@
 # Gabriel Duarte Rengifo · Engineering & Design
 
-A continuous-page portfolio built with Next.js, React, TypeScript, and Tailwind CSS.
+A continuous-page portfolio built with Bun, TypeScript, and the native HTML renderer in `effect/ui`. Vercel serves the static export from `out/`.
 
 ## Edit the text
 
@@ -16,9 +16,15 @@ preview when saved; publishing updates the hosted site separately.
 
 ## Run locally
 
-- `bun run dev` starts the development server.
-- `bunx tsc --noEmit` checks TypeScript.
-- `bun run build` exports the site to `out/`.
+Use Bun 1.4.5 from the repository root.
+
+- `bun run dev` starts the local development preview.
+- `bun run build` installs the locked native package and writes the production site to `out/`.
+- `bun run start` serves the completed export on the loopback interface.
+- `bun run --cwd native typecheck` checks the native source.
+- `bun run --cwd native test:browser` tests the export in Chromium. Install the matching browser with `cd native && bunx playwright install chromium` if needed.
+
+The native build reads the JSON content, the project order in `src/data/case-studies.ts`, and the CSS in `src/app/globals.css`. It copies the public files listed in `native/public-files.txt`. Add a path to this list when adding a public asset.
 
 ## Navigation and appearance
 
@@ -43,4 +49,4 @@ context. Pitch pricing, feature plans, and proposed outcomes are labeled as such
 Grief Lift has been removed from the collection.
 
 Original working files were backed up before the redesign. This iteration lives on
-`codex/portfolio-revamp`. Hosting configuration is in `.openai/hosting.json`.
+`codex/portfolio-revamp`. Vercel build settings are in `vercel.json`. The static output path is also recorded in `.openai/hosting.json`.

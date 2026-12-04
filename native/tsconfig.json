@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "strict": true,
+    "noEmit": true,
+    "module": "Preserve",
+    "moduleResolution": "Bundler",
+    "target": "ESNext",
+    "lib": [
+      "ESNext",
+      "DOM",
+      "DOM.Iterable"
+    ],
+    "types": [
+      "bun"
+    ],
+    "resolveJsonModule": true,
+    "skipLibCheck": true,
+    "allowArbitraryExtensions": true
+  },
+  "include": [
+    "*.ts"
+  ]
+}
